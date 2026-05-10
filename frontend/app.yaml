@@ -1,0 +1,23 @@
+runtime: nodejs20
+
+env: standard
+
+instance_class: F1
+
+handlers:
+  - url: /static
+    static_dir: dist/static
+
+  - url: /assets/(.*)
+    static_files: dist/assets/\1
+    upload: dist/assets/.*
+
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
+
+automatic_scaling:
+  min_idle_instances: automatic
+  max_idle_instances: automatic
+  min_pending_latency: automatic
+  max_pending_latency: automatic
