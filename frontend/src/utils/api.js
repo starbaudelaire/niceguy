@@ -1,8 +1,6 @@
 import axios from 'axios';
 
-// ⚠️ GANTI URL INI dengan URL Cloud Run Backend setelah deployment!
-// Contoh: https://notes-backend-xxxxxxxxxx-uc.a.run.app
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://YOUR-CLOUD-RUN-URL.a.run.app';
+const BACKEND_URL = 'https://notes-backend-805193520.us-central1.run.app';
 
 const api = axios.create({
   baseURL: `${BACKEND_URL}/api`,
